@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICHR | Ichor Holdings — วิเคราะห์ปัจจัยพื้นฐาน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F4F6F5;
+    --paper-2:#EAEDEC;
+    --ink:#152430;
+    --ink-soft:#3E5262;
+    --navy:#0F2740;
+    --navy-2:#173A5C;
+    --teal:#1F7A8C;
+    --teal-soft:#E4F1F2;
+    --copper:#C1682F;
+    --copper-soft:#FBEBDD;
+    --amber:#B8860B;
+    --amber-soft:#FBF1DA;
+    --green:#2E7D4F;
+    --green-soft:#E4F3E9;
+    --red:#B23A2E;
+    --red-soft:#FBEAE7;
+    --line:#D7DCDB;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      linear-gradient(var(--paper),var(--paper)),
+      repeating-linear-gradient(0deg, rgba(15,39,64,0.035) 0px, rgba(15,39,64,0.035) 1px, transparent 1px, transparent 32px),
+      repeating-linear-gradient(90deg, rgba(15,39,64,0.035) 0px, rgba(15,39,64,0.035) 1px, transparent 1px, transparent 32px);
+    color:var(--ink);
+    font-family:'IBM Plex Sans Thai','IBM Plex Sans',sans-serif;
+    line-height:1.75;
+    font-size:16.5px;
+  }
+  .wrap{max-width:820px;margin:0 auto;padding:0 20px 80px;}
+
+  /* HERO */
+  .hero{
+    background:linear-gradient(160deg,var(--navy) 0%, var(--navy-2) 65%, #1E4B6E 100%);
+    color:#EAF2F5;
+    padding:46px 20px 34px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      radial-gradient(circle at 85% 20%, rgba(193,104,47,0.25), transparent 45%),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.035) 0 2px, transparent 2px 26px);
+    pointer-events:none;
+  }
+  .hero-inner{max-width:820px;margin:0 auto;position:relative;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px; letter-spacing:.14em; text-transform:uppercase;
+    color:#9FC6D6; margin-bottom:14px; display:flex; gap:10px; align-items:center;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--copper);display:inline-block;}
+  h1.co{
+    font-size:2.15rem; margin:0 0 6px; font-weight:700; letter-spacing:-0.01em;
+  }
+  .co-sub{color:#B9CBD6; font-size:.98rem; margin-bottom:22px;}
+  .ticker-row{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:6px;}
+  .chip{
+    background:rgba(255,255,255,0.07);
+    border:1px solid rgba(255,255,255,0.16);
+    border-radius:10px;
+    padding:10px 14px;
+    min-width:118px;
+  }
+  .chip .k{font-size:11px; color:#9FC6D6; letter-spacing:.06em; text-transform:uppercase; font-family:'IBM Plex Mono',monospace;}
+  .chip .v{font-size:1.05rem; font-weight:600; margin-top:2px; font-family:'IBM Plex Mono',monospace;}
+  .chip .v.up{color:#7FD9A0;}
+  .chip .v.down{color:#F0A08C;}
+  .asof{margin-top:16px; font-size:12.5px; color:#8AA6B4; font-family:'IBM Plex Mono',monospace;}
+
+  /* TOC */
+  .toc{
+    background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+    margin:-28px 0 32px; padding:18px 20px; position:relative;
+    box-shadow:0 12px 30px -18px rgba(15,39,64,0.35);
+  }
+  .toc-title{font-family:'IBM Plex Mono',monospace; font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--teal); font-weight:600; margin-bottom:10px;}
+  .toc ol{margin:0; padding-left:0; list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:6px 18px;}
+  .toc a{color:var(--ink-soft); text-decoration:none; font-size:14px; display:flex; gap:8px;}
+  .toc a span.n{font-family:'IBM Plex Mono',monospace; color:var(--copper); font-weight:600; min-width:18px;}
+  .toc a:hover{color:var(--navy);}
+  @media (max-width:560px){ .toc ol{grid-template-columns:1fr;} }
+
+  /* SECTIONS */
+  section.card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    margin-bottom:20px;
+    overflow:hidden;
+  }
+  .card-head{
+    padding:18px 22px 14px;
+    display:flex; align-items:baseline; gap:12px;
+    border-bottom:1px dashed var(--line);
+  }
+  .card-head .num{
+    font-family:'IBM Plex Mono',monospace; font-weight:700; font-size:14px;
+    color:#fff; background:var(--navy); border-radius:7px; padding:3px 9px; flex:none;
+  }
+  .card-head h2{font-size:1.18rem; margin:0; font-weight:700; color:var(--navy);}
+  .card-body{padding:18px 22px 22px;}
+  .card-body h4{font-size:.98rem; color:var(--teal); margin:18px 0 6px; font-weight:600;}
+  .card-body h4:first-child{margin-top:0;}
+  .card-body p{margin:0 0 12px;}
+  .card-body ul{margin:0 0 10px; padding-left:20px;}
+  .card-body li{margin-bottom:6px;}
+
+  /* left-stripe theme variants */
+  .card.biz{border-left:5px solid var(--teal);}
+  .card.cust{border-left:5px solid var(--copper);}
+  .card.money{border-left:5px solid var(--navy-2);}
+  .card.fin{border-left:5px solid var(--navy);}
+  .card.check{border-left:5px solid var(--green);}
+  .card.moat{border-left:5px solid var(--teal);}
+  .card.opt{border-left:5px solid var(--copper);}
+  .card.risk{border-left:5px solid var(--red);}
+  .card.mgmt{border-left:5px solid var(--navy-2);}
+  .card.summary{border-left:5px solid var(--amber);}
+  .card.score{border-left:5px solid var(--navy);}
+  .card.verdict{border-left:5px solid var(--copper);}
+
+  /* callout boxes */
+  .box{border-radius:10px; padding:14px 16px; margin:14px 0; font-size:15px;}
+  .box.good{background:var(--green-soft); border:1px solid #C7E4D2;}
+  .box.warn{background:var(--amber-soft); border:1px solid #EFDDAE;}
+  .box.risk{background:var(--red-soft); border:1px solid #F0CCC5;}
+  .box.info{background:var(--teal-soft); border:1px solid #C7E3E7;}
+  .box .lbl{font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; font-weight:700; display:block; margin-bottom:5px;}
+  .box.good .lbl{color:var(--green);}
+  .box.warn .lbl{color:var(--amber);}
+  .box.risk .lbl{color:var(--red);}
+  .box.info .lbl{color:var(--teal);}
+
+  /* mini data table */
+  table.data{width:100%; border-collapse:collapse; margin:10px 0 16px; font-size:14.5px;}
+  table.data th, table.data td{padding:8px 10px; text-align:right; border-bottom:1px solid var(--line);}
+  table.data th:first-child, table.data td:first-child{text-align:left;}
+  table.data th{font-family:'IBM Plex Mono',monospace; font-size:11.5px; letter-spacing:.04em; color:var(--ink-soft); text-transform:uppercase; font-weight:600;}
+  table.data td.pos{color:var(--green); font-weight:600;}
+  table.data td.neg{color:var(--red); font-weight:600;}
+  table.data tr:last-child td{border-bottom:none; font-weight:700;}
+
+  /* verdict pill */
+  .verdict-pill{
+    display:inline-block; padding:6px 16px; border-radius:999px; font-weight:700; font-size:.95rem;
+    background:var(--amber-soft); color:#8A6100; border:1px solid #EFDDAE; margin-bottom:14px;
+  }
+
+  /* gauge / score bars */
+  .gauge-row{display:flex; align-items:center; gap:14px; margin:14px 0;}
+  .gauge-label{flex:0 0 168px; font-size:14px; color:var(--ink-soft);}
+  .gauge-track{flex:1; height:10px; background:var(--paper-2); border-radius:6px; position:relative; overflow:hidden; border:1px solid var(--line);}
+  .gauge-fill{height:100%; border-radius:6px 0 0 6px;}
+  .gauge-fill.g1{background:linear-gradient(90deg,#2E7D4F,#5CB584);}
+  .gauge-fill.g2{background:linear-gradient(90deg,#B8860B,#D9A227);}
+  .gauge-fill.g3{background:linear-gradient(90deg,#B23A2E,#D9614F);}
+  .gauge-score{flex:0 0 44px; text-align:right; font-family:'IBM Plex Mono',monospace; font-weight:700; color:var(--navy);}
+
+  /* final verdict box */
+  .final{
+    background:linear-gradient(160deg,var(--navy) 0%, #1E4B6E 100%);
+    color:#EAF2F5; border-radius:12px; padding:22px 22px 20px; margin-top:6px;
+  }
+  .final h3{margin:0 0 10px; font-size:1.05rem; color:#F3D9BE;}
+  .final p{margin:0 0 10px; color:#DCE9EE;}
+  .final .tag{
+    display:inline-flex; align-items:center; gap:8px; font-family:'IBM Plex Mono',monospace;
+    background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.18);
+    padding:8px 14px; border-radius:8px; font-size:13.5px; margin:4px 6px 0 0;
+  }
+
+  .divider-pipe{
+    display:flex; align-items:center; gap:8px; margin:26px 0 20px; color:var(--line);
+  }
+  .divider-pipe::before, .divider-pipe::after{content:""; flex:1; height:2px; background:repeating-linear-gradient(90deg,var(--line) 0 6px, transparent 6px 10px);}
+  .divider-pipe span{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-soft); letter-spacing:.1em;}
+
+  footer{
+    text-align:center; color:var(--ink-soft); font-size:12.5px; padding:26px 20px 10px; line-height:1.9;
+  }
+  footer .src{font-family:'IBM Plex Mono',monospace; font-size:11px; opacity:.8;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow"><span class="dot"></span>SEMICONDUCTOR EQUIPMENT · FLUID DELIVERY SUBSYSTEMS</div>
+    <h1 class="co">Ichor Holdings, Ltd.</h1>
+    <div class="co-sub">NASDAQ: ICHR — วิเคราะห์ปัจจัยพื้นฐานสำหรับนักลงทุนมือใหม่</div>
+    <div class="ticker-row">
+      <div class="chip"><div class="k">ราคาล่าสุด</div><div class="v">$111.77</div></div>
+      <div class="chip"><div class="k">Market Cap</div><div class="v">$3.90B</div></div>
+      <div class="chip"><div class="k">52W Range</div><div class="v" style="font-size:.9rem">$13.12–$113.58</div></div>
+      <div class="chip"><div class="k">Forward P/E</div><div class="v">63.1x</div></div>
+      <div class="chip"><div class="k">YTD ราคา</div><div class="v up">+ราว 300–400%</div></div>
+      <div class="chip"><div class="k">Analyst เฉลี่ย</div><div class="v down">$81.71</div></div>
+    </div>
+    <div class="asof">ข้อมูลราคา ณ ปิดตลาด 1 ก.ค. 2026 · งบไตรมาสล่าสุด Q1 FY2026 (ประกาศ 4 พ.ค. 2026) · รายงานประจำปีล่าสุด FY2025</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="toc">
+    <div class="toc-title">สารบัญ</div>
+    <ol>
+      <li><a href="#s1"><span class="n">01</span>ธุรกิจทำอะไร</a></li>
+      <li><a href="#s2"><span class="n">02</span>ลูกค้าคือใคร</a></li>
+      <li><a href="#s3"><span class="n">03</span>โมเดล/คุณภาพรายได้</a></li>
+      <li><a href="#s4"><span class="n">04</span>ภาพรวมงบการเงิน</a></li>
+      <li><a href="#s5"><span class="n">05</span>เช็คคุณภาพพื้นฐาน</a></li>
+      <li><a href="#s6"><span class="n">06</span>จุดแข็ง / Moat</a></li>
+      <li><a href="#s7"><span class="n">07</span>Optionality</a></li>
+      <li><a href="#s8"><span class="n">08</span>ความเสี่ยง</a></li>
+      <li><a href="#s9"><span class="n">09</span>ผู้บริหาร</a></li>
+      <li><a href="#s10"><span class="n">10</span>สรุปมือใหม่</a></li>
+      <li><a href="#s11"><span class="n">11</span>ให้คะแนน</a></li>
+      <li><a href="#s12"><span class="n">12</span>Final Verdict</a></li>
+    </ol>
+  </div>
+
+  <!-- 1 -->
+  <section class="card biz" id="s1">
+    <div class="card-head"><span class="num">01</span><h2>บริษัทนี้ทำธุรกิจอะไร</h2></div>
+    <div class="card-body">
+      <p>Ichor ไม่ได้ผลิต "เครื่องจักรผลิตชิป" เอง แต่ผลิต <strong>"ระบบท่อส่งของเหลวและก๊าซ"</strong> ที่เป็นชิ้นส่วนสำคัญอยู่ข้างในเครื่องจักรเหล่านั้นอีกที พูดง่าย ๆ คือ ถ้าเครื่องผลิตชิป (wafer fab equipment) เป็นเหมือน "รถยนต์" Ichor คือคนที่ทำ "ระบบท่อน้ำมัน-ท่อแอร์-ท่อเบรก" ทั้งหมดให้ ไม่ใช่คนประกอบตัวรถ</p>
+      <h4>หาเงินจากอะไร</h4>
+      <p>รายได้เกือบทั้งหมดมาจากการขายชิ้นส่วน/ระบบย่อยให้ผู้ผลิตเครื่องจักรเซมิคอนดักเตอร์ (OEM) นำไปประกอบเป็นเครื่องจักรฉบับสมบูรณ์อีกที ไม่ได้ขายตรงถึงโรงงานผลิตชิป</p>
+      <h4>สินค้า/บริการหลัก</h4>
+      <ul>
+        <li><strong>Gas delivery subsystems</strong> — ระบบควบคุมการจ่ายก๊าซที่ใช้ในขั้นตอน etch (กัดลาย) และ deposition (เคลือบฟิล์ม)</li>
+        <li><strong>Chemical delivery subsystems</strong> — ระบบผสม-จ่ายสารเคมีเหลวสำหรับขั้นตอน CMP, electroplating, cleaning</li>
+        <li>ชิ้นส่วนความแม่นยำสูง เช่น precision-machined parts, weldments, งานเชื่อม e-beam/laser, brazing (บัดกรีสุญญากาศ), surface treatment</li>
+      </ul>
+      <h4>รายได้แบ่งเป็นกี่ส่วน / ส่วนไหนหลักสุด</h4>
+      <p>บริษัทไม่แยกรายงานรายได้เป็นเซกเมนต์ย่อยชัดเจนแบบบริษัทซอฟต์แวร์ แต่โดยเนื้อธุรกิจ <strong>gas & chemical delivery subsystems คือแกนหลักของรายได้</strong> ส่วนธุรกิจ aerospace/defense และ medical ยังเป็นสัดส่วนเล็ก (ผู้บริหารตั้งเป้าจะขยายธุรกิจ commercial space จาก &lt;5% ให้ถึง ~10% ของรายได้ในอนาคต)</p>
+      <div class="box info"><span class="lbl">สรุปแบบเห็นภาพ</span>Ichor คือ "ซัพพลายเออร์ท่อวิศวกรรม" ของอุตสาหกรรมผลิตชิป — ไม่ได้ผลิตชิป ไม่ได้ผลิตเครื่องจักรทั้งเครื่อง แต่ผลิตระบบท่อ/ชิ้นส่วนที่ต้องแม่นยำระดับไมครอนป้อนให้ผู้ผลิตเครื่องจักรรายใหญ่ของโลก</div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="card cust" id="s2">
+    <div class="card-head"><span class="num">02</span><h2>ลูกค้าของบริษัทคือใคร</h2></div>
+    <div class="card-body">
+      <p>ลูกค้าเป็น <strong>OEM ผู้ผลิตเครื่องจักรเซมิคอนดักเตอร์รายใหญ่ระดับโลก</strong> ไม่ใช่บุคคลทั่วไปหรือโรงงานผลิตชิปโดยตรง ลูกค้าหลักคือ <strong>Lam Research</strong> และ <strong>Applied Materials</strong> ส่วน ASML เป็นลูกค้ารายสำคัญรองลงมา</p>
+      <h4>กระจุกตัวหรือกระจาย</h4>
+      <p><strong>กระจุกตัวสูงมากและเป็นแบบนี้มาต่อเนื่องหลายปี</strong> — Lam Research + Applied Materials รวมกันคิดเป็นสัดส่วนรายได้ประมาณ:</p>
+      <table class="data">
+        <tr><th>ปี</th><th>สัดส่วนจาก 2 ลูกค้าหลัก</th></tr>
+        <tr><td>2019</td><td>~84%</td></tr>
+        <tr><td>2021</td><td>~85%</td></tr>
+        <tr><td>2022</td><td>~79%</td></tr>
+        <tr><td>2023</td><td>~85%</td></tr>
+        <tr><td>2025</td><td>~76%</td></tr>
+      </table>
+      <h4>ลูกค้าเปลี่ยนเจ้าง่ายไหม / อะไรทำให้อยู่ต่อ</h4>
+      <p>ในมุมของ Lam/Applied Materials การเปลี่ยนซัพพลายเออร์ไม่ง่ายในระยะสั้น เพราะ Ichor เข้าไปร่วมออกแบบตั้งแต่ขั้นตอนพัฒนาผลิตภัณฑ์ (early design engagement) ทำให้ชิ้นส่วนถูก "ล็อกสเปก" เข้ากับเครื่องจักรรุ่นนั้น ๆ การเปลี่ยนซัพพลายเออร์กลางคันมีต้นทุนและความเสี่ยงด้านคุณภาพสูง — นี่คือ switching cost ที่เกิดฝั่งลูกค้า</p>
+      <div class="box warn"><span class="lbl">แต่ต้องระวัง</span>switching cost ที่ว่านี้ปกป้อง "ความสัมพันธ์" ของ Ichor ได้ในระดับหนึ่ง แต่ไม่ได้ปกป้อง "อำนาจต่อรองราคา" — ลูกค้ารายใหญ่ที่ Ichor พึ่งพาหนักสามารถกดราคาหรือเงื่อนไขการส่งมอบได้ เพราะ Ichor เองก็ไม่มีทางเลือกลูกค้ามากนัก ความสัมพันธ์นี้จึงเป็นดาบสองคม</div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="card money" id="s3">
+    <div class="card-head"><span class="num">03</span><h2>โมเดลรายได้และคุณภาพรายได้</h2></div>
+    <div class="card-body">
+      <p>รายได้ของ Ichor เป็น <strong>แบบขายตามคำสั่งซื้อ (build-to-order)</strong> ผูกกับตารางการผลิตเครื่องจักรของลูกค้า <strong>ไม่ใช่ recurring revenue / subscription</strong> แบบซอฟต์แวร์ ไม่มีสัญญาระยะยาวบังคับให้ลูกค้าต้องสั่งซื้อต่อเนื่อง</p>
+      <h4>ธุรกิจโตจากอะไร</h4>
+      <p>โตหลัก ๆ จาก <strong>volume</strong> (ปริมาณการลงทุนซื้อเครื่องจักรของอุตสาหกรรมเซมิคอนดักเตอร์ หรือที่เรียกว่า WFE spending — wafer fabrication equipment spending) ไม่ใช่จากการขึ้นราคาหรือโมเดลสมัครสมาชิก และล่าสุดเริ่มมีแรงหนุนเพิ่มจากการขยายกำลังผลิตชิปหน่วยความจำ (DRAM/NAND/HBM) ที่เกี่ยวข้องกับ AI data center</p>
+      <h4>ความสม่ำเสมอของรายได้</h4>
+      <p><strong>ไม่สม่ำเสมอ — วนตามวัฏจักรอุตสาหกรรมชิปอย่างชัดเจน</strong> ตัวอย่างที่เห็นภาพ: รายได้ปี 2022 อยู่ที่ $1,280 ล้าน แล้วร่วงลงเหลือ $811 ล้านในปี 2023 (ลดลงราว 37% ภายในปีเดียว) ก่อนจะฟื้นตัวเป็น $849 ล้าน (2024) และ $948 ล้าน (2025)</p>
+      <div class="box risk"><span class="lbl">คุณภาพรายได้ของ ICHR</span>ถ้าเทียบสเกล "คุณภาพรายได้" — recurring/subscription (ดีสุด) → volume-driven cyclical (กลาง) → project-based one-off (ต่ำสุด) — Ichor อยู่ในกลุ่ม <strong>volume-driven & cyclical</strong> ซึ่งถือว่าคุณภาพรายได้ <strong>อยู่ระดับปานกลางถึงต่ำ</strong> เพราะแกว่งแรงตามวัฏจักรการลงทุนของอุตสาหกรรมต้นน้ำ (semiconductor capex cycle) และพึ่งพาลูกค้าไม่กี่รายมาก</div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="card fin" id="s4">
+    <div class="card-head"><span class="num">04</span><h2>ภาพรวมงบการเงินล่าสุด</h2></div>
+    <div class="card-body">
+
+      <h4>ก. งบกำไรขาดทุน (Income Statement)</h4>
+      <table class="data">
+        <tr><th>รายการ</th><th>FY2022</th><th>FY2023</th><th>FY2024</th><th>FY2025</th><th>Q1'26</th></tr>
+        <tr><td>รายได้</td><td>$1,280M</td><td>$811M</td><td>$849M</td><td>$948M</td><td>$256M</td></tr>
+        <tr><td>เติบโต YoY</td><td class="pos">+16.7%</td><td class="neg">-36.6%</td><td class="pos">+4.6%</td><td class="pos">+11.6%</td><td class="pos">+4.7%</td></tr>
+        <tr><td>Gross margin</td><td>~13%</td><td>~9.5%</td><td>~10.7%</td><td>~11.7%</td><td>12.6%</td></tr>
+        <tr><td>กำไรจากการดำเนินงาน</td><td>บวกเล็กน้อย</td><td class="neg">ขาดทุน</td><td class="neg">-$7.6M*</td><td class="neg">ขาดทุน</td><td class="pos">+$2.1M</td></tr>
+        <tr><td>กำไรสุทธิ (GAAP)</td><td class="neg">-$7.8M</td><td class="neg">-$43.0M</td><td class="neg">-$20.8M</td><td class="neg">-$52.8M</td><td class="neg">-$2.5M</td></tr>
+        <tr><td>กำไรสุทธิ (Non-GAAP)</td><td>—</td><td>—</td><td>—</td><td>$7.9M</td><td>$5.3M</td></tr>
+      </table>
+      <p style="font-size:12.5px;color:var(--ink-soft);margin-top:-6px">*operating margin FY2024 ≈ -0.9% · ตัวเลขบางรายการเป็นค่าประมาณจากแหล่งข้อมูลรวม</p>
+
+      <h4>ข. งบกระแสเงินสด (Cash Flow)</h4>
+      <table class="data">
+        <tr><th>รายการ</th><th>FY2024</th><th>FY2025</th><th>Q1'26</th></tr>
+        <tr><td>เงินสดจากการดำเนินงาน (OCF)</td><td class="pos">+$27.9M</td><td>บวกเล็กน้อย</td><td class="neg">-$2.9M</td></tr>
+        <tr><td>เงินลงทุน (Capex)</td><td>-$17.6M</td><td>-$36.2M</td><td>~-$7M</td></tr>
+        <tr><td>Free Cash Flow (FCF)</td><td class="pos">~+$10M</td><td>ใกล้ศูนย์/ติดลบเล็กน้อย</td><td class="neg">-$10.0M</td></tr>
+        <tr><td>Capex เทียบรายได้</td><td>2.1%</td><td>3.8%</td><td>—</td></tr>
+      </table>
+      <p style="font-size:12.5px;color:var(--ink-soft);margin-top:-6px">จุดสำคัญ: FY2024 OCF เป็นบวก (+$27.9M) ทั้งที่กำไรสุทธิ GAAP ติดลบ สะท้อนว่ารายการขาดทุนส่วนหนึ่งเป็นค่าใช้จ่ายที่ไม่ใช่เงินสด (เช่น ค่าเสื่อม/ค่าตัดจำหน่าย)</p>
+
+      <h4>ค. งบดุล (Balance Sheet) — ล่าสุด Q1 FY2026</h4>
+      <table class="data">
+        <tr><th>รายการ</th><th>มูลค่า</th></tr>
+        <tr><td>เงินสด</td><td>~$89.1M</td></tr>
+        <tr><td>สินทรัพย์รวม</td><td>~$966–985M</td></tr>
+        <tr><td>หนี้รวม (term loan)</td><td>~$122–123M</td></tr>
+        <tr><td>หนี้สินรวม</td><td>~$290M</td></tr>
+        <tr><td>ส่วนของผู้ถือหุ้น</td><td>~$668–676M</td></tr>
+        <tr><td>Current ratio</td><td>~2.8–3.3x</td></tr>
+        <tr><td>Debt / Equity</td><td>~0.18–0.24x</td></tr>
+      </table>
+
+      <h4>อ่านงบทั้งหมดนี้ยังไง</h4>
+      <p><strong>รายได้:</strong> ฟื้นตัวต่อเนื่อง 2 ปี และไตรมาสล่าสุดโตจากไตรมาสก่อน +15% พร้อม guidance Q2'26 ที่ $290–310M (สูงกว่าที่ตลาดคาดมาก) แต่อย่าลืมภาพใหญ่ว่าปี 2022 รายได้เคยสูงถึง $1,280M แล้วร่วงลงเหลือ $811M ในปีเดียว — ธุรกิจนี้ผันผวนตามวัฏจักรจริง ๆ</p>
+      <p><strong>กำไร:</strong> นี่คือจุดอ่อนที่สุด — <strong>ขาดทุนสุทธิ GAAP ต่อเนื่อง 4 ปีติด (2022–2025)</strong> กำไรที่เป็นบวกมีเฉพาะฝั่ง non-GAAP ซึ่งเพิ่งเริ่มบวกในปี 2025 การที่ Q1'26 operating income พลิกเป็นบวก (+$2.1M) เป็นสัญญาณดีของ operating leverage ที่เริ่มทำงาน แต่ยังต้องดูความต่อเนื่อง</p>
+      <p><strong>Margin:</strong> gross margin ไต่จาก ~9.5% (2023) สู่ 12.6% (Q1'26) เป้าหมายบริษัทคือ 15% ในครึ่งปีหลัง 2026 — <strong>ยังบางมาก</strong> เมื่อเทียบกับซัพพลายเชนเซมิคอนดักเตอร์ทั่วไปที่มัก gross margin 30–50%</p>
+      <p><strong>กระแสเงินสด & หนี้:</strong> FCF ล่าสุดติดลบชั่วคราวเพราะสร้างสต๊อก/ลูกหนี้รับดีมานด์ที่โตเร็ว สภาพคล่องระยะสั้นดี (current ratio ~2.8–3.3x) หนี้ต่ำเมื่อเทียบส่วนผู้ถือหุ้น (D/E ~0.2x) แต่ข้อควรระวังคือ debt coverage จาก OCF ยังไม่แข็งแรงนัก และในอุตสาหกรรมวัฏจักรแรง หนี้ก้อนนี้จะกลายเป็นภาระทันทีถ้าเข้าสู่ช่วงขาลง</p>
+
+      <div class="box warn"><span class="lbl">สรุปข้อ 4 — แข็งแรงหรือเปราะบาง</span>งบเข้าเกณฑ์ <strong>"แข็งแรงด้านสภาพคล่อง/หนี้สิน แต่เปราะบางด้านความสามารถทำกำไร"</strong> — บริษัทมีเงินสดพอ หนี้ไม่สูง แต่ยังไม่ได้พิสูจน์ว่าทำกำไร GAAP ได้อย่างยั่งยืน (ขาดทุน 4 ปีติด) และ margin ยังบาง สิ่งที่ต้องจับตาที่สุดคือไตรมาสถัดไป (ประกาศ 3 ส.ค. 2026) ว่ากำไรและ FCF จะพลิกเป็นบวกอย่างต่อเนื่องได้จริงหรือไม่</div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="card check" id="s5">
+    <div class="card-head"><span class="num">05</span><h2>เช็คคุณภาพพื้นฐานแบบง่าย</h2></div>
+    <div class="card-body">
+      <ul>
+        <li><strong>รายได้โตจริงไหม:</strong> จริง แต่โตแบบวัฏจักร ไม่ใช่โตแบบ structural (2023 เคยหดตัว -37% มาแล้ว)</li>
+        <li><strong>กำไรโตตามรายได้ไหม:</strong> ยังไม่ชัดเจน — กำไร GAAP ยังติดลบต่อเนื่อง แม้รายได้จะฟื้นแล้ว 2 ปี สะท้อนว่า operating leverage (การแปลงรายได้เพิ่มเป็นกำไร) ยังทำได้ไม่เต็มที่</li>
+        <li><strong>กระแสเงินสดดีไหม:</strong> ล่าสุดติดลบชั่วคราวจากการสร้างสต๊อก ยังไม่ผ่านเกณฑ์ "กระแสเงินสดดี" ในทันที ต้องรอดูไตรมาสถัดไป</li>
+        <li><strong>หนี้น่ากังวลไหม:</strong> ไม่น่ากังวลมากในภาวะปกติ (D/E 0.24x) แต่ในอุตสาหกรรมที่วนเป็นวัฏจักรแรง หนี้ก้อนนี้จะกลายเป็นภาระหนักขึ้นทันทีถ้าธุรกิจกลับเข้าสู่ช่วงขาลง</li>
+        <li><strong>Margin ดีหรือไม่:</strong> ยังบางเมื่อเทียบมาตรฐานอุตสาหกรรมเทคโนโลยี แต่ "ทิศทาง" กำลังดีขึ้นต่อเนื่อง</li>
+        <li><strong>ROIC/ROE/ROA:</strong> ROE ล่าสุด (LTM) ติดลบราว -7% เพราะบริษัทยังขาดทุนสุทธิ GAAP อยู่ — ตัวเลขนี้ควรอ่านว่า "บริษัทยังไม่ได้สร้างผลตอบแทนที่แท้จริงให้ผู้ถือหุ้นในรอบปีที่ผ่านมา" การจะประเมิน ROIC ที่มีความหมายต้องรอให้กำไร GAAP กลับมาเป็นบวกอย่างสม่ำเสมอก่อน</li>
+        <li><strong>มีโอกาสโตต่อหรือเริ่มตัน:</strong> ยังมีโอกาสโตต่อ เพราะอยู่ในช่วงต้นของวัฏจักรขาขึ้นใหม่ (AI/HBM/memory capex) ตาม guidance ของบริษัทและมุมมองนักวิเคราะห์ส่วนใหญ่ที่คาดว่าปี 2027 จะยังเป็นปีที่ WFE เติบโตต่อ</li>
+      </ul>
+      <div class="box warn"><span class="lbl">สรุปข้อ 5</span>จัดอยู่ในกลุ่ม <strong>"ดีแต่มีจุดต้องระวัง"</strong> — แนวโน้มธุรกิจกำลังฟื้นตัวชัดเจนและมีแรงหนุนจากวัฏจักรอุตสาหกรรม แต่ยังไม่ผ่านการพิสูจน์เรื่องความสามารถทำกำไร GAAP อย่างยั่งยืน และมีความเสี่ยงจากความผันผวนของวัฏจักรสูง จึงยังไม่เข้าเกณฑ์ "พื้นฐานดี" แบบเต็มตัว</div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="card moat" id="s6">
+    <div class="card-head"><span class="num">06</span><h2>จุดแข็งของธุรกิจ (Moat)</h2></div>
+    <div class="card-body">
+      <ul>
+        <li><strong>Switching cost ฝั่งลูกค้า:</strong> การเข้าไปร่วมออกแบบตั้งแต่ต้น (early design engagement) ทำให้ Ichor ถูกล็อกอยู่ในสเปกเครื่องจักรของลูกค้า เปลี่ยนซัพพลายเออร์กลางคันยาก</li>
+        <li><strong>ความเชี่ยวชาญเฉพาะทาง (fluids engineering):</strong> วิศวกรรมท่อ/ก๊าซ/เคมีระดับความแม่นยำสูงสำหรับกระบวนการผลิตชิปสะสมมากว่า 20 ปี</li>
+        <li><strong>เครือข่ายโรงงานใกล้ลูกค้า:</strong> มีฐานผลิตในสหรัฐฯ สิงคโปร์ มาเลเซีย และเม็กซิโก ช่วยให้ส่งมอบแบบ just-in-time ได้เร็ว</li>
+      </ul>
+      <div class="box risk"><span class="lbl">ของจริงหรือแค่ story</span>Moat ของ Ichor เป็น <strong>moat ระดับปานกลาง-อ่อน ไม่ใช่ moat ระดับกว้าง (wide moat)</strong> หลักฐานคือ gross margin ที่บางมาก (~9–13%) และประวัติขาดทุน GAAP ต่อเนื่องหลายปี — ถ้า Ichor มี pricing power จริงจากความได้เปรียบเชิงแข่งขัน margin ควรจะสูงกว่านี้มาก จุดแข็งที่มีจึงเป็นเรื่อง "ความสัมพันธ์และการฝังตัวในซัพพลายเชน" มากกว่า "อำนาจต่อรองด้านราคา" ซึ่งทำให้ผลตอบแทนส่วนใหญ่ตกไปอยู่กับลูกค้า (Lam, AMAT) มากกว่าตัว Ichor เอง</div>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="card opt" id="s7">
+    <div class="card-head"><span class="num">07</span><h2>Optionality — โอกาสโตในอนาคต</h2></div>
+    <div class="card-body">
+      <ul>
+        <li><strong>Vertical integration:</strong> ขยายกำลังผลิตชิ้นส่วนที่เคยจ้างข้างนอกให้ทำเองภายใน คาดว่าจะช่วยดัน gross margin ขึ้นได้ต่อเนื่อง (เป้าหมาย ~15% ในครึ่งปีหลัง 2026)</li>
+        <li><strong>วัฏจักร AI/HBM/Advanced packaging:</strong> การลงทุนขยายกำลังผลิตชิปหน่วยความจำ (DRAM/NAND) เพื่อรองรับดีมานด์ AI data center เป็นตัวเร่งดีมานด์ WFE รอบใหม่</li>
+        <li><strong>EUV lithography recovery:</strong> ตลาดเทคโนโลยีลิโธกราฟียุคใหม่ที่คาดว่าจะฟื้นตัวปลายปี 2026</li>
+        <li><strong>ธุรกิจนอกกลุ่มเซมิคอนดักเตอร์:</strong> ผู้บริหารตั้งเป้าขยายสัดส่วนธุรกิจ commercial space/defense จาก &lt;5% เป็น ~10% ของรายได้ ช่วยลดการพึ่งพาวัฏจักรชิปในระยะยาว</li>
+      </ul>
+      <div class="box info"><span class="lbl">ใกล้เกิดจริงแค่ไหน</span>โอกาสจาก AI/memory upcycle <strong>กำลังเกิดขึ้นจริงแล้ว</strong> สะท้อนใน guidance ไตรมาส 2 ที่บริษัทปรับขึ้นแรง ส่วนเป้าหมาย margin 15% และการขยายธุรกิจ commercial space ยัง<strong>อยู่ระหว่างดำเนินการ ยังไม่เห็นผลเต็มที่ในตัวเลขปัจจุบัน</strong> — จึงเป็น upside ที่มีความเป็นไปได้ แต่ยังต้องติดตามการดำเนินงานจริงในไตรมาสถัดไป</div>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="card risk" id="s8">
+    <div class="card-head"><span class="num">08</span><h2>ความเสี่ยงที่ต้องรู้</h2></div>
+    <div class="card-body">
+      <ul>
+        <li><strong>ลูกค้ากระจุกตัวสุดขั้ว:</strong> Lam Research + Applied Materials คิดเป็น ~76–85% ของรายได้ต่อเนื่องหลายปี หากลูกค้ารายใดรายหนึ่งลดคำสั่งซื้อหรือหันไปพัฒนาซัพพลายเออร์เอง ผลกระทบจะรุนแรงมาก</li>
+        <li><strong>วัฏจักรอุตสาหกรรม:</strong> รายได้เคยหดตัว -37% ภายในปีเดียว (2022→2023) เป็นตัวอย่างที่ชัดเจนว่าธุรกิจนี้ผันผวนสูงตามการลงทุนของอุตสาหกรรมชิปโลก</li>
+        <li><strong>Margin ที่ยังบาง:</strong> หากต้นทุนวัตถุดิบ/แรงงานเพิ่มขึ้น หรือลูกค้ากดราคา margin ที่บางอยู่แล้วอาจถูกกดดันเพิ่ม</li>
+        <li><strong>Valuation แพงมากในปัจจุบัน:</strong> ราคาหุ้นพุ่งขึ้นจาก 52-week low ที่ $13.12 มาสู่ $111.77 (เพิ่มขึ้นกว่า 750%) forward P/E อยู่ที่ ~63x เทียบกับค่ามัธยฐาน 5 ปีของบริษัทเองที่ ~14.7x และ<strong>ราคาเป้าหมายเฉลี่ยของนักวิเคราะห์ ($81.71) ต่ำกว่าราคาตลาดปัจจุบันถึงกว่า 25%</strong> — สะท้อนว่าตลาดวิ่งนำหน้าประมาณการของนักวิเคราะห์ไปมากแล้ว</li>
+        <li><strong>เศรษฐกิจมหภาค/นโยบายการค้า:</strong> มีความเสี่ยงจากภาษีนำเข้า-ส่งออกและข้อจำกัดทางการค้ากับจีน ซึ่งกระทบห่วงโซ่อุปทานเซมิคอนดักเตอร์โดยตรง</li>
+        <li><strong>ความเสี่ยงที่มือใหม่มักมองข้าม:</strong> การที่หุ้นวิ่งแรงพร้อมกับข่าวผู้บริหารบางคน (เช่น CFO) ทยอยขายหุ้นภายใต้แผน 10b5-1 — แม้เป็นเรื่องปกติทางกฎหมาย แต่มือใหม่มักไม่สังเกตความแตกต่างระหว่าง "การเติบโตของธุรกิจจริง" กับ "การไล่ราคาตามกระแสข่าวเซกเตอร์" ซึ่ง ICHR เพิ่งมีเหตุการณ์หุ้นวิ่งขึ้น-ลงแรงตามข่าวกลุ่มอุตสาหกรรมมากกว่าข่าวเฉพาะบริษัทหลายครั้งในช่วงที่ผ่านมา</li>
+      </ul>
+      <div class="box risk"><span class="lbl">หมายเหตุ</span>มีรายงานว่าสำนักงานกฎหมาย Portnoy Law Firm ประกาศเปิดการตรวจสอบ (investigation) เกี่ยวกับ Ichor Holdings เมื่อเดือนเมษายน 2026 — ข้อมูลนี้เป็นเพียง "การประกาศเปิดสอบสวน" ยังไม่มีข้อสรุปว่ามีความผิดจริง แต่ควรติดตามความคืบหน้าก่อนตัดสินใจลงทุนเพิ่ม</div>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section class="card mgmt" id="s9">
+    <div class="card-head"><span class="num">09</span><h2>ผู้บริหารและการเล่าเรื่อง</h2></div>
+    <div class="card-body">
+      <p>CEO คือ <strong>Phil Barros</strong> และ CFO คือ <strong>Greg Swyt</strong></p>
+      <h4>พูดแล้วทำได้จริงไหม</h4>
+      <p>ในรอบไตรมาสล่าสุด (Q1 2026) ผู้บริหารให้ guidance ไว้ที่ $240–260 ล้าน แล้วทำได้จริงที่ $256.1 ล้าน (ปลายบนของช่วงคาดการณ์) พร้อมกับ gross margin และ EPS ที่ออกมาดีกว่าคาด — ถือว่า<strong>ทำได้ตามที่พูดในระยะสั้นล่าสุด</strong> และการที่ operating income เพิ่มขึ้นกว่า 3 เท่าเทียบไตรมาสก่อนหน้า สะท้อนการบริหารต้นทุน/กำลังการผลิตที่ทำได้ดีขึ้น</p>
+      <h4>สิ่งที่พูดใน earnings call สอดคล้องกับตัวเลขหรือไม่</h4>
+      <p>ผู้บริหารระบุว่าปี 2026 เป็น "milestone year" และเน้นเรื่องการขยายกำลังผลิตในเม็กซิโกและมาเลเซีย รวมถึงเป้าหมายขยายธุรกิจ commercial space — ตัวเลข Q1 ที่ออกมาสอดคล้องกับคำพูดเรื่องดีมานด์ที่แข็งแกร่งขึ้น แต่เป้าหมาย margin 15% และการขยายธุรกิจนอกกลุ่มเซมิคอนดักเตอร์ยังเป็นสิ่งที่ต้องรอพิสูจน์ในไตรมาสถัดไป</p>
+      <div class="box warn"><span class="lbl">จุดที่ควรระวัง</span>การขายหุ้นของผู้บริหารหลายคน (CEO, CFO และผู้บริหารอื่น) ในช่วงที่ราคาหุ้นพุ่งขึ้นแรง แม้จะอยู่ภายใต้แผนซื้อขายที่กำหนดล่วงหน้า (Rule 10b5-1) ซึ่งเป็นแนวปฏิบัติปกติ แต่ก็เป็นสัญญาณที่นักลงทุนควรติดตามประกอบการตัดสินใจ ไม่ควรมองข้าม</div>
+    </div>
+  </section>
+
+  <div class="divider-pipe"><span>SUMMARY</span></div>
+
+  <!-- 10 -->
+  <section class="card summary" id="s10">
+    <div class="card-head"><span class="num">10</span><h2>สรุปให้มือใหม่ตัดสินใจ</h2></div>
+    <div class="card-body">
+      <h4>ธุรกิจแบบไหนในภาษาคนทั่วไป</h4>
+      <p>ผู้ผลิตระบบท่อส่งก๊าซ-สารเคมีความแม่นยำสูงให้กับผู้ผลิตเครื่องจักรผลิตชิปรายใหญ่ของโลก เป็น "ซัพพลายเออร์ในซัพพลายเชน" ของอุตสาหกรรมเซมิคอนดักเตอร์ ไม่ใช่ผู้ผลิตชิปหรือเจ้าของแบรนด์เครื่องจักรเอง</p>
+      <h4>จุดเด่น 3 ข้อ</h4>
+      <ul>
+        <li>อยู่ในตำแหน่งที่ได้ประโยชน์โดยตรงจากการลงทุนขยายกำลังผลิตชิปที่เกี่ยวข้องกับ AI/HBM/memory</li>
+        <li>มีความสัมพันธ์ลึกกับลูกค้ารายใหญ่ (Lam, Applied Materials) มานานกว่าทศวรรษ ผ่านการร่วมออกแบบตั้งแต่ต้น</li>
+        <li>งบดุลมีสภาพคล่องดี หนี้สินไม่สูงเกินไปเมื่อเทียบกับส่วนผู้ถือหุ้น</li>
+      </ul>
+      <h4>จุดเสี่ยง 3 ข้อ</h4>
+      <ul>
+        <li>ลูกค้ากระจุกตัวสุดขั้ว (~76–85% จาก 2 ราย) และธุรกิจผันผวนตามวัฏจักรอุตสาหกรรมรุนแรง</li>
+        <li>ยังขาดทุนตามเกณฑ์ GAAP ต่อเนื่องหลายปี margin ยังบางเมื่อเทียบมาตรฐานอุตสาหกรรม</li>
+        <li>ราคาหุ้นวิ่งนำหน้าปัจจัยพื้นฐานไปมากแล้ว (forward P/E ~63x, ราคาสูงกว่าเป้าหมายเฉลี่ยนักวิเคราะห์)</li>
+      </ul>
+      <h4>เหมาะกับนักลงทุนสายไหน</h4>
+      <p>เหมาะกับ<strong>สายโตตามวัฏจักร (cyclical growth) และสายเสี่ยงสูงที่รับความผันผวนได้มาก</strong> ไม่เหมาะกับสายคุณภาพ (quality) สายปันผล หรือสาย turnaround ที่มองหาความมั่นคงของกำไร เพราะ ICHR ยังไม่มีประวัติกำไร GAAP ที่สม่ำเสมอ และไม่จ่ายปันผล</p>
+      <h4>ถ้าจะศึกษาต่อควรอ่านอะไรเพิ่ม</h4>
+      <ul>
+        <li>รายงาน 10-Q ไตรมาสถัดไป (คาดประกาศ 3 ส.ค. 2026) เพื่อดูว่ากระแสเงินสดพลิกเป็นบวกหรือยัง</li>
+        <li>ตัวเลข capex/guidance ของ Lam Research และ Applied Materials โดยตรง เพราะเป็นตัวชี้นำล่วงหน้าของรายได้ Ichor</li>
+        <li>ข้อมูล WFE spending ระดับอุตสาหกรรมจากสมาคม SEMI เพื่อดูภาพวัฏจักรรวม</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 11 -->
+  <section class="card score" id="s11">
+    <div class="card-head"><span class="num">11</span><h2>ให้คะแนนแบบง่าย (1–10)</h2></div>
+    <div class="card-body">
+      <div class="gauge-row">
+        <div class="gauge-label">ความเข้าใจง่ายของธุรกิจ</div>
+        <div class="gauge-track"><div class="gauge-fill g1" style="width:70%"></div></div>
+        <div class="gauge-score">7/10</div>
+      </div>
+      <div class="gauge-row">
+        <div class="gauge-label">คุณภาพรายได้</div>
+        <div class="gauge-track"><div class="gauge-fill g3" style="width:40%"></div></div>
+        <div class="gauge-score">4/10</div>
+      </div>
+      <div class="gauge-row">
+        <div class="gauge-label">ความแข็งแรงของงบ</div>
+        <div class="gauge-track"><div class="gauge-fill g2" style="width:60%"></div></div>
+        <div class="gauge-score">6/10</div>
+      </div>
+      <div class="gauge-row">
+        <div class="gauge-label">ความสามารถเติบโต</div>
+        <div class="gauge-track"><div class="gauge-fill g1" style="width:70%"></div></div>
+        <div class="gauge-score">7/10</div>
+      </div>
+      <div class="gauge-row">
+        <div class="gauge-label">ระดับความเสี่ยง (ต่ำ=ดี)</div>
+        <div class="gauge-track"><div class="gauge-fill g3" style="width:30%"></div></div>
+        <div class="gauge-score">3/10</div>
+      </div>
+      <div class="gauge-row">
+        <div class="gauge-label">ความน่าสนใจโดยรวม</div>
+        <div class="gauge-track"><div class="gauge-fill g2" style="width:50%"></div></div>
+        <div class="gauge-score">5/10</div>
+      </div>
+      <p style="font-size:13px;color:var(--ink-soft);margin-top:14px">*คะแนนเป็นการประเมินเชิงคุณภาพของผู้จัดทำจากข้อมูลที่มี ไม่ใช่คำแนะนำการลงทุน แกน "ระดับความเสี่ยง" คะแนนสูง = เสี่ยงต่ำ</p>
+    </div>
+  </section>
+
+  <!-- 12 -->
+  <section class="card verdict" id="s12">
+    <div class="card-head"><span class="num">12</span><h2>Final Verdict</h2></div>
+    <div class="card-body">
+      <div class="final">
+        <span class="verdict-pill" style="background:rgba(255,255,255,.12); color:#F3D9BE; border-color:rgba(255,255,255,.25)">น่าศึกษาต่อ แต่ยังไม่ใช่ "พื้นฐานดีแบบไร้ข้อกังขา"</span>
+        <h3>หุ้นนี้น่าศึกษาต่อไหม</h3>
+        <p>น่าศึกษาต่อ เพราะอยู่ในตำแหน่งที่ได้ประโยชน์โดยตรงจากวัฏจักรการลงทุนเซมิคอนดักเตอร์รอบใหม่ที่ขับเคลื่อนโดย AI/HBM/memory และมีสัญญาณธุรกิจฟื้นตัวชัดเจนในไตรมาสล่าสุด</p>
+        <h3>พื้นฐานดีจริงไหม</h3>
+        <p>ยังไม่ถึงขั้น "พื้นฐานดี" แบบเต็มตัว — บริษัทยังขาดทุนตามเกณฑ์ GAAP ต่อเนื่องหลายปี ลูกค้ากระจุกตัวสูงมาก และธุรกิจผันผวนตามวัฏจักรรุนแรง สิ่งที่ดีคือ "ทิศทาง" กำลังดีขึ้น ไม่ใช่ "สถานะปัจจุบัน" ที่แข็งแกร่งอยู่แล้ว</p>
+        <h3>ถ้าเป็นมือใหม่ควรดูอะไรเพิ่มก่อนซื้อ</h3>
+        <p>ควรรอดูว่ากำไร GAAP และกระแสเงินสดพลิกเป็นบวกอย่างยั่งยืนหรือไม่ในอีก 2–3 ไตรมาสข้างหน้า และประเมินว่าราคาปัจจุบันได้สะท้อนข่าวดีไปมากน้อยแค่ไหนแล้ว เพราะราคาหุ้นวิ่งนำหน้าประมาณการนักวิเคราะห์ไปมาก การเข้าซื้อในจังหวะนี้จึงมีความเสี่ยงด้าน valuation สูงกว่าปกติ</p>
+        <div>
+          <span class="tag">🔧 Cyclical supplier</span>
+          <span class="tag">📈 กำลังฟื้นตัว</span>
+          <span class="tag">⚠️ Valuation ตึงมาก</span>
+          <span class="tag">🎯 เหมาะสายเสี่ยงสูง</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    บทวิเคราะห์นี้จัดทำจากข้อมูลสาธารณะ (SEC filings, ข่าวสารการเงิน, ข้อมูลราคาตลาด) ณ วันที่ 2–3 กรกฎาคม 2026 เพื่อการศึกษาเท่านั้น ไม่ใช่คำแนะนำให้ซื้อหรือขายหลักทรัพย์<br>
+    ราคาหุ้นและตัวเลขงบการเงินอาจเปลี่ยนแปลงหลังจากวันที่จัดทำ ควรตรวจสอบข้อมูลล่าสุดก่อนตัดสินใจลงทุนทุกครั้ง<br>
+    <span class="src">Sources: SEC 10-K/10-Q filings, Ichor Holdings IR, StockAnalysis.com, Investing.com, GuruFocus, SimplyWall.st, TradingView/Zacks</span>
+  </footer>
+
+</div>
+</body>
+</html>
